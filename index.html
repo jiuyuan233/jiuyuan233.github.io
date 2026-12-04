@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas · 沿河而下</title>
+<meta name="description" content="Lucas 的个人主页：山川、河流、草原、公路和夜。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Anton&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<style>
+  :root{
+    --paper:#f3efe6;
+    --ink:#141412;
+    --accent:#ff4d1f;
+    --disp:"Anton","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    --out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#0d0d0c;scroll-behavior:smooth}
+
+  body{
+    background:#0d0d0c;color:var(--paper);
+    font-family:var(--sans);font-size:17px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  /* 胶片颗粒 */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit;text-decoration:none}
+  .bgw{position:absolute;inset:0;overflow:hidden;z-index:0;animation:ken 3s var(--out) both}
+  img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  img.river{object-position:center 42%}
+  img.pass{object-position:center 72%}
+  img.road{object-position:center 60%}
+  img.nightbg{object-position:center 32%}
+  ::selection{background:var(--accent);color:#fff}
+
+  @keyframes blink{0%,to{opacity:1}50%{opacity:0}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  @keyframes ken{from{transform:scale(1.08)}to{transform:scale(1)}}
+  @keyframes rise{from{transform:translateY(112%)}to{transform:none}}
+
+
+  @keyframes glitch{0%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,1px)}80%{transform:translate(1px,-2px)}100%{transform:translate(0)}}
+
+  /* ===== 固定的角标与索引 ===== */
+  .corner,.idx{
+    position:fixed;top:18px;z-index:30;color:#fff;
+    font-family:var(--disp);letter-spacing:.14em;
+  }
+  .corner{left:20px;font-size:16px;background:var(--paper);color:var(--ink);padding:5px 12px 4px;animation:drop .6s ease-out .85s both}
+  .idx{right:20px;font-size:13px;display:flex;gap:14px;background:var(--ink);padding:6px 10px 5px;animation:drop .6s ease-out .95s both}
+  .idx a{opacity:.75;padding:2px 0;border-bottom:2px solid transparent}
+  .idx a:hover{opacity:1;background:#fff;color:var(--ink)}
+  .idx a.active{opacity:1;border-bottom-color:#fff}
+  @media (max-width:640px){.idx{display:none}}
+
+  /* ===== 首屏 ===== */
+  .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1b1d20}
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:45%;z-index:1;
+    background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));
+  }
+  .hero-in{position:absolute;left:4vw;bottom:5vh;z-index:2}
+  .hero-tag{
+    display:inline-flex;align-items:center;background:var(--paper);color:var(--ink);
+    font-family:var(--disp);font-size:clamp(13px,1.3vw,18px);letter-spacing:.14em;
+    padding:6px 14px 5px;transform:rotate(-1.5deg);margin-bottom:14px;
+    animation:tagIn .8s var(--out) 1.05s both;
+  }
+  .hero-tag .tx{white-space:pre}
+  .hero-tag .cur{display:inline-block;width:.55em;height:.95em;background:var(--accent);margin-left:.2em}
+  .hero-tag.done .cur{animation:blink .9s steps(1) infinite}
+  @keyframes tagIn{from{opacity:0;transform:rotate(-6deg) translateY(-12px)}to{opacity:1;transform:rotate(-1.5deg)}}
+  .hero h1{
+    overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em;
+    font-family:var(--disp);font-weight:400;color:var(--paper);
+    font-size:clamp(112px,25vw,400px);line-height:.82;letter-spacing:-.005em;
+    text-shadow:0 4px 40px rgba(0,0,0,.35);
+  }
+  .hero h1 span{display:inline-block;animation:rise 1s var(--out) both;animation-delay:calc(1.15s + var(--i)*.07s)}
+  .hero h1 span:hover{animation:glitch .3s linear infinite}
+  .hero-side{
+    position:absolute;right:22px;bottom:6vh;z-index:2;color:var(--paper);
+    writing-mode:vertical-rl;font-size:13px;letter-spacing:.5em;opacity:.85;
+    animation:drop .8s ease-out 1.75s both;
+  }
+  /* 漂浮的取景标记 */
+  .marks{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .marks span{position:absolute;will-change:transform;animation:fadeIn 1.2s ease-out 1.5s both}
+  .marks i{
+    display:block;width:22px;height:22px;color:#fff;opacity:.75;font:400 22px/22px var(--disp);
+    text-align:center;font-style:normal;animation:drift 7s ease-in-out infinite alternate;
+  }
+  .marks span:nth-child(2) i{animation-duration:9s}
+  .marks span:nth-child(3) i{animation-duration:8s}
+  .marks .o{width:26px;height:26px;border:2px solid #fff;border-radius:50%}
+  @keyframes drift{to{transform:translate(7px,-11px)}}
+
+  /* 滚动动效：由脚本随滚动设置透明度和位移 */
+  .hero-in,.hero img.bg,.sec img.bg,.panel,.night-in{will-change:transform,opacity}
+  /* ===== 字幕带 ===== */
+  .tape{background:var(--ink);color:var(--paper);overflow:hidden;padding:14px 0;position:relative;z-index:3}
+  .tape-row{
+    display:inline-flex;white-space:nowrap;gap:.6em;
+    font-family:var(--disp);font-size:clamp(26px,3.6vw,52px);line-height:1;letter-spacing:.06em;
+    animation:slide 38s linear infinite;
+  }
+  .tape-row span{padding-right:.6em}
+  .tape-row span:nth-child(even){color:var(--accent)}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ===== 章节 ===== */
+  .sec{position:relative;min-height:100vh;display:flex;align-items:center;padding:12vh 5vw;z-index:2}
+  .sec.right{justify-content:flex-end}
+  .sec::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(0,0,0,.08)}
+  .panel{
+    position:relative;z-index:4;width:min(640px,100%);
+    background:var(--paper);color:var(--ink);
+    padding:46px 46px 40px;
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+  }
+  .panel::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--out)}
+  .in.panel::before{transform:scaleX(1)}
+  .panel h2{font-weight:900;font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-.01em;margin-bottom:14px}
+  .lead{color:#2c2a26}
+  .lead + .lead{margin-top:10px;color:#5a5750}
+  .facts{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:20px;font-size:14px;color:#5a5750}
+  .facts span::after{content:" / ";padding:0 8px;color:#b9b3a6}
+  .facts span:last-child::after{content:""}
+
+  .list{list-style:none;margin-top:22px;border-top:1px solid #cfc8b9}
+  .list li{padding:13px 0;border-bottom:1px solid #cfc8b9}
+  .list .k{font-family:var(--disp);font-size:13px;letter-spacing:.12em;color:var(--accent);display:block;line-height:1.4}
+  .list b{font-weight:700}
+  .list p{font-size:15px;line-height:1.6;color:#5a5750}
+
+  /* 悬停：整行即时反色，不做过渡 */
+  .proj{display:block;padding:14px 12px;margin:0 -12px}
+  .proj:first-of-type{margin-top:22px;border-top:1px solid #cfc8b9}
+  .proj .name{font-family:var(--disp);font-size:22px;letter-spacing:.03em;line-height:1.2}
+  .proj .name::after{content:" →";color:var(--accent)}
+  .proj p{font-size:15px;line-height:1.6;color:#5a5750}
+  .proj:hover{background:var(--ink);color:var(--paper);border-bottom-color:var(--ink)}
+  .proj:hover .name{color:var(--paper)}
+  .proj:hover p{color:#c9c2b4}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;margin-top:22px}
+  .cols h3{font-size:14px;font-weight:700;letter-spacing:.1em;margin-bottom:6px}
+  .cols ul{list-style:none}
+  .cols li{padding:7px 0;border-top:1px solid #cfc8b9;font-size:15px}
+  .cols .wide{grid-column:1 / -1}
+  .trklist li{display:flex;align-items:center;gap:12px;cursor:pointer;padding:11px 10px;margin:0 -10px}
+  .trklist li:hover{background:var(--ink);color:var(--paper)}
+  .trklist .eq{display:flex;align-items:flex-end;gap:2px;height:14px;flex:none;opacity:.4}
+  .trklist .eq i{width:3px;height:4px;background:currentColor}
+  .trklist .tt{flex:1;min-width:0}
+  .trklist .tt b{font-weight:700}
+  .trklist .tt em{font-style:normal;font-size:13px;color:#8a8477;margin-left:10px;letter-spacing:.05em}
+  .trklist .tg{font-family:var(--disp);font-size:13px;letter-spacing:.1em;color:#8a8477;white-space:nowrap}
+  .trklist li:hover .tt em,.trklist li:hover .tg{color:#c9c2b4}
+  .trklist li.playing .eq{opacity:1}
+  .trklist li.playing .eq i{background:var(--accent);animation:eq .65s ease-in-out infinite alternate}
+  .trklist li.playing .eq i:nth-child(2){animation-delay:.18s}
+  .trklist li.playing .eq i:nth-child(3){animation-delay:.36s}
+  .trklist li.playing .tt b{color:var(--accent)}
+  @keyframes eq{from{height:3px}to{height:14px}}
+
+  /* ===== 歌词：播放时在面板左侧淡入（同 Apple Music 的全屏歌词） ===== */
+  .lyrics{
+    position:absolute;left:6vw;top:50%;transform:translateY(-50%);z-index:4;width:min(30vw,420px);
+    height:44vh;overflow:hidden;opacity:0;pointer-events:none;
+    transition:opacity 1.4s ease;
+    -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);
+    mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);
+  }
+  .lyr-in{display:flex;flex-direction:column;gap:16px;transition:transform .9s var(--out)}
+  .lyrics .ln{
+    font-weight:900;font-size:clamp(22px,2.4vw,38px);line-height:1.25;color:var(--paper);
+    text-shadow:0 2px 26px rgba(0,0,0,.6);opacity:.18;transform:translateY(10px);
+    transition:opacity 1s ease,transform 1s var(--out);
+  }
+  .lyrics .ln.on{opacity:1;transform:none}
+  .sec.lyr .lyrics{opacity:1}
+
+  /* ===== 彩虹猫：B 站原版视频抠像后的循环动画，随机时间从左划到右（仅首屏） ===== */
+  .nyan{position:absolute;left:0;top:10%;z-index:2;width:clamp(170px,18vw,250px);display:none;pointer-events:none}
+  .nyan img{display:block;width:100%;height:auto}
+  .nyan.fly{display:block;animation:nyanfly 7s linear both}
+  @keyframes nyanfly{from{transform:translateX(-260px)}to{transform:translateX(112vw)}}
+
+  /* 猫走过的路径上撒星星 */
+  .sparks{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .spark{position:absolute;width:14px;height:14px;opacity:0}
+  .spark.cross::before,.spark.cross::after{content:"";position:absolute;background:#fff}
+  .spark.cross::before{left:0;top:44%;width:100%;height:12%}
+  .spark.cross::after{top:0;left:44%;height:100%;width:12%}
+  .spark.diam{background:#fff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+  .spark.fly{animation:spark 2.4s ease-out both}
+  @keyframes spark{0%{opacity:0;transform:scale(.3)}25%{opacity:.95;transform:scale(1)}70%{opacity:.75;transform:scale(1.05)}100%{opacity:0;transform:scale(1.3)}}
+
+  /* ===== 夜 ===== */
+  .night{align-items:flex-end;color:var(--paper)}
+  .night::after{background:linear-gradient(to top,rgba(0,0,0,.8) 0,rgba(0,0,0,.25) 55%,rgba(0,0,0,.1))}
+  .night-in{position:relative;z-index:4;width:100%;max-width:1100px;padding-bottom:4vh}
+  .night h2{font-weight:900;font-size:clamp(40px,7vw,96px);line-height:1;letter-spacing:-.01em}
+  .biglinks{display:flex;flex-wrap:wrap;gap:6px 40px;margin:26px 0 0}
+  .biglinks a{
+    font-family:var(--disp);font-size:clamp(28px,4.6vw,64px);line-height:1.1;letter-spacing:.02em;
+    padding:0 10px;margin:0 -10px;border-bottom:4px solid transparent;
+  }
+  .biglinks a:hover{background:var(--accent);border-bottom-color:transparent;color:#fff}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;font-size:14px;opacity:.9}
+  .legend i{font-style:normal;color:var(--accent);margin-right:8px}
+  .colophon{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;
+    margin-top:40px;font-family:var(--disp);font-size:13px;letter-spacing:.12em;opacity:.75;
+  }
+
+  /* 分节拍浮现：纸块里的每一行依次从上方落下 */
+  .js .panel{opacity:0}
+  .js .night-in{opacity:0}
+  .js .st{opacity:0;transform:translateY(-24px);transition:opacity .8s ease-out,transform .8s ease-out}
+  .js .in .st{opacity:1;transform:none}
+
+  /* ===== 手机 ===== */
+  @media (max-width:720px){
+    body{font-size:16px}
+    .sec{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0 0 9vh}
+    .sec.right{justify-content:flex-start}
+    .sec img.bg{position:relative;height:46vh}
+    .sec .panel{margin:0 5vw;width:auto}
+    .sec.night{display:flex;min-height:100vh;padding:44vh 5vw 6vh}
+    .sec.night img.bg{position:absolute;height:100%}
+    .panel{padding:32px 24px 28px}
+    .cols{grid-template-columns:1fr}
+    .lyrics{position:static;transform:none;width:auto;height:32vh;margin:0 5vw 14px}
+    .lyr-in{gap:10px}
+    .lyrics .ln{font-size:20px}
+    .hero-in{left:5vw;bottom:9vh}
+    .hero-side{display:none}
+    .corner{left:14px}
+    .boot{left:14px;bottom:18px}
+    img.river{object-position:center 78%}
+    img.pass{object-position:center 80%}
+    img.road{object-position:center 86%}
+    img.nightbg{object-position:center 30%}
+  }
+
+
+</style>
+</head>
+<body>
+
+<a class="corner" href="#top">Lucas</a>
+<nav class="idx" aria-label="章节">
+  <a href="#top">01</a><a href="#s1">02</a><a href="#s2">03</a><a href="#s3">04</a><a href="#s4">05</a><a href="#s5">06</a>
+</nav>
+
+
+<main id="top">
+
+  <!-- 01 山 -->
+  <section class="hero" data-sec="top">
+    <div class="bgw">
+      <img class="bg" src="assets/hero.jpg" alt="火烧云下的富士山">
+    </div>
+    <div class="marks" aria-hidden="true">
+      <span data-d="26" style="left:37%;top:17%"><i>+</i></span>
+      <span data-d="-18" style="right:9%;top:31%"><i class="o"></i></span>
+      <span data-d="14" style="left:57%;bottom:34%"><i>+</i></span>
+    </div>
+    <div class="sparks" id="sparks" aria-hidden="true"></div>
+    <div class="nyan" id="nyan" aria-hidden="true">
+      <img src="assets/nyan.webp" alt="">
+    </div>
+    <div class="hero-in">
+      <span class="hero-tag" id="hero-tag"><span class="tx">Where possible begins</span><i class="cur"></i></span>
+      <h1><span style="--i:0">L</span><span style="--i:1">u</span><span style="--i:2">c</span><span style="--i:3">a</span><span style="--i:4">s</span></h1>
+    </div>
+    <div class="hero-side">MOUNTAINS　RIVERS　GRASSLAND　ROAD　NIGHT</div>
+  </section>
+
+  <div class="tape" aria-hidden="true">
+    <div class="tape-row" id="tape-row">
+      <span>MOUNTAINS</span><span>RIVERS</span><span>GRASSLAND</span><span>CANYON</span><span>ROAD</span><span>NIGHT</span><span>WHERE POSSIBLE BEGINS</span>
+    </div>
+  </div>
+
+  <!-- 02 河 -->
+  <section class="sec" id="s1" data-sec="s1">
+    <div class="bgw"><img class="bg river" src="assets/river.jpg" alt="深谷之间穿行的溪流"></div>
+    <article class="panel">
+      <h2 class="st">关于我</h2>
+      <p class="lead st">白天折腾 Linux、路由器和各种板子，打鼓，滑板。</p>
+      <p class="lead st">夜里从滑板朋克一路听到 phonk。想做的事，是把车开上真正的山路。</p>
+      <div class="facts st"><span>学生</span><span>Linux 用户</span><span>鼓手</span><span>滑板</span><span>想当赛车手</span></div>
+    </article>
+  </section>
+
+  <!-- 03 峡谷 -->
+  <section class="sec right" id="s2" data-sec="s2">
+    <div class="bgw"><img class="bg pass" src="assets/pass.jpg" alt="夹在山体之间的公路"></div>
+    <article class="panel">
+      <h2 class="st">技术栈</h2>
+      <ul class="list">
+        <li class="st"><span class="k">LINUX</span><b>系统运维</b><p>Arch / Debian 系发行版、Btrfs 与快照回滚、Docker、KVM 虚拟化、Waydroid</p></li>
+        <li class="st"><span class="k">NETWORK</span><b>网络与路由</b><p>OpenWrt / Kwrt 路由器配置与定制脚本</p></li>
+        <li class="st"><span class="k">PYTHON</span><b>Python 与自动化</b><p>GitHub Actions 定时任务、数据抓取、飞书推送</p></li>
+        <li class="st"><span class="k">ANDROID</span><b>Android</b><p>Fastboot、Bootloader 解锁、系统刷写</p></li>
+        <li class="st"><span class="k">WEB</span><b>Web</b><p>HTML / CSS / JS、静态站点、容器部署</p></li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- 04 草原 -->
+  <section class="sec" id="s3" data-sec="s3">
+    <div class="bgw"><img class="bg" src="assets/grass.jpg" alt="阳光下芒草覆盖的河滩"></div>
+    <article class="panel">
+      <h2 class="st">项目</h2>
+      <a class="proj st" href="https://github.com/jiuyuan233/wool-gathering" target="_blank" rel="noopener">
+        <span class="name">wool-gathering</span><p>全网 AI 与游戏的免费福利自动收集，每天定时更新。</p>
+      </a>
+      <a class="proj st" href="https://github.com/jiuyuan233/personal-assistant" target="_blank" rel="noopener">
+        <span class="name">personal-assistant</span><p>定时聚合作业、校园公告和课表，生成任务清单并推送飞书。</p>
+      </a>
+      <a class="proj st" href="https://github.com/jiuyuan233/netdisk-actions" target="_blank" rel="noopener">
+        <span class="name">netdisk-actions</span><p>网盘下载机：OpenList 加 GitHub Actions，下载完发飞书通知。</p>
+      </a>
+      <a class="proj st" href="https://github.com/jiuyuan233/college-info-gap" target="_blank" rel="noopener">
+        <span class="name">college-info-gap</span><p>破除大学生信息差：学业规划、奖助学金、竞赛、实习求职。</p>
+      </a>
+      <a class="proj st" href="https://github.com/jiuyuan233/hacknetgame" target="_blank" rel="noopener">
+        <span class="name">hacknetgame</span><p>Hacknet 风格的 Linux 命令行学习游戏。</p>
+      </a>
+    </article>
+  </section>
+
+  <!-- 05 公路 -->
+  <section class="sec right" id="s4" data-sec="s4">
+    <div class="bgw"><img class="bg road" src="assets/road.jpg" alt="樱花与竹林夹道的林荫路"></div>
+    <div class="lyrics" id="lyrics" aria-hidden="true"></div>
+    <article class="panel">
+      <h2 class="st">日常</h2>
+      <div class="cols">
+        <div class="st">
+          <h3>正在学</h3>
+          <ul><li>PCB 设计</li><li>焊接</li><li>嵌入式</li></ul>
+        </div>
+        <div class="st">
+          <h3>生活</h3>
+          <ul><li>架子鼓</li><li>滑板</li><li>电子爱好者协会</li></ul>
+        </div>
+        <div class="wide st">
+          <h3>车载电台</h3>
+          <ul class="trklist">
+            <li class="trk st" data-i="0"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt"><b>GTA 4 (Theme Song)</b></span><span class="tg">开出去</span></li>
+            <li class="trk st" data-i="1"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt"><b>Adventure Spirit</b><em>Yvette Young</em></span><span class="tg">进弯</span></li>
+            <li class="trk st" data-i="2"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt"><b>Isle of Skye（空岛）</b><em>The Cheers Cheers</em></span><span class="tg">直道</span></li>
+            <li class="trk st" data-i="3"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt"><b>Wine N Dine</b><em>Jupiluxe</em></span><span class="tg">靠边</span></li>
+            <li class="trk st" data-i="4"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt"><b>写给我第一个喜欢的女孩的歌</b><em>ilem / 洛天依</em></span><span class="tg">熄火</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 06 夜 -->
+  <section class="sec night" id="s5" data-sec="s5">
+    <div class="bgw"><img class="bg nightbg" src="assets/night.jpg" alt="星空下的望远镜阵列"></div>
+    <div class="night-in">
+      <h2 class="st">天黑了，<br>河还在往前流。</h2>
+      <div class="biglinks st">
+        <a href="https://github.com/jiuyuan233" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://space.bilibili.com/411883458" target="_blank" rel="noopener">Bilibili</a>
+        <a href="https://linux.do" target="_blank" rel="noopener">linux.do</a>
+      </div>
+      <div class="legend st">
+        <span><i>◆</i>真诚</span><span><i>●</i>友善</span><span><i>▲</i>团结</span><span><i>■</i>专业</span>
+      </div>
+      <div class="colophon st"><span>Where possible begins</span><span>Lucas · 2026</span></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var root = document.documentElement;
+
+  var clamp = function(v,a,b){ return v < a ? a : v > b ? b : v; };
+  var ease = function(p){ return p * p * (3 - 2 * p); };
+
+  /* 字幕带：内容复制一份，做成首尾相接 */
+  var row = document.getElementById('tape-row');
+  row.innerHTML += row.innerHTML;
+
+  var hero = document.querySelector('.hero');
+  var heroIn = document.querySelector('.hero-in');
+  var heroImg = hero.querySelector('img.bg');
+  var markEls = Array.prototype.slice.call(hero.querySelectorAll('.marks span'));
+  var items = Array.prototype.map.call(document.querySelectorAll('.sec'), function(sec){
+    return {
+      sec: sec,
+      img: sec.querySelector('img.bg'),
+      box: sec.querySelector('.panel') || sec.querySelector('.night-in'),
+      night: sec.classList.contains('night')
+    };
+  });
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.idx a'));
+
+  /* 纸块里的每一行按出现顺序排定延迟 */
+  items.forEach(function(it){
+    var sts = it.box.querySelectorAll('.st');
+    Array.prototype.forEach.call(sts, function(el, i){
+      el.style.transitionDelay = (Math.min(i, 8) * 80) + 'ms';
+    });
+  });
+
+  /* 首屏标语：逐字打出，打完后光标闪烁 */
+  var tag = document.getElementById('hero-tag');
+  var tx = tag.querySelector('.tx');
+  var full = tx.textContent;
+  tx.textContent = '';
+  var n = 0;
+  var type = function(){
+    if (n < full.length){
+      tx.textContent = full.slice(0, ++n);
+      window.setTimeout(type, full.charAt(n - 1) === ' ' ? 220 : 58);
+    } else {
+      tag.classList.add('done');
+    }
+  };
+  window.setTimeout(type, 1400);
+
+  /* 鼠标轻微带动取景标记、星星与首屏背景 */
+  var mx = 0, my = 0, px = 0, py = 0;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  if (fine){
+    window.addEventListener('mousemove', function(e){
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, {passive:true});
+  }
+  var sparksBox = document.getElementById('sparks');
+  function drift(){
+    px += (mx - px) * 0.05;
+    py += (my - py) * 0.05;
+    if (window.scrollY < window.innerHeight * 1.3){
+      var y = window.scrollY || 0;
+      markEls.forEach(function(s){
+        var d = parseFloat(s.dataset.d) || 0;
+        s.style.transform = 'translate3d(' + (px * d).toFixed(1) + 'px,' + (py * d).toFixed(1) + 'px,0)';
+      });
+      heroImg.style.transform = 'translate3d(' + (px * 22).toFixed(1) + 'px,' + (py * 14 - y * 0.16).toFixed(1) + 'px,0) scale(1.12)';
+      sparksBox.style.transform = 'translate3d(' + (px * 22).toFixed(1) + 'px,' + (py * 15).toFixed(1) + 'px,0)';
+    }
+    window.requestAnimationFrame(drift);
+  }
+  if (fine && markEls.length){ window.requestAnimationFrame(drift); }
+
+  /* 彩虹猫：更快首飞，路径上撒官方款十字/菱形星星，滚过首屏就不再出现 */
+  var nyan = document.getElementById('nyan');
+  function seedSparks(){
+    sparksBox.innerHTML = '';
+    for (var i = 0; i < 16; i++){
+      var s = document.createElement('i');
+      var x = 3 + Math.random() * 88;
+      var sz = 10 + Math.random() * 12;
+      s.className = 'spark ' + (Math.random() < 0.5 ? 'cross' : 'diam');
+      s.style.left = x.toFixed(1) + 'vw';
+      s.style.top = (7 + Math.random() * 12).toFixed(1) + '%';
+      s.style.width = sz.toFixed(0) + 'px';
+      s.style.height = sz.toFixed(0) + 'px';
+      s.style.animationDelay = ((x / 95) * 7 + Math.random() * 0.4).toFixed(2) + 's';
+      s.style.animationDuration = (1.6 + Math.random() * 1.4).toFixed(2) + 's';
+      sparksBox.appendChild(s);
+    }
+    window.setTimeout(function(){ sparksBox.innerHTML = ''; }, 10000);
+  }
+  function catFly(){
+    if (window.scrollY < window.innerHeight){
+      nyan.classList.remove('fly');
+      void nyan.offsetWidth;
+      nyan.classList.add('fly');
+      seedSparks();
+    }
+    window.setTimeout(catFly, 8000 + Math.random() * 9000);
+  }
+  window.setTimeout(catFly, 2000 + Math.random() * 3000);
+
+  /* 车载电台：点击行播放，带歌词的歌在左侧逐行浮现，纯音乐不显示歌词 */
+  var TRACKS = [
+    {n:"GTA 4 (Theme Song)", t:"开出去", s:"assets/music/01.mp3", L:[]},
+    {n:"Adventure Spirit", a:"Yvette Young", t:"进弯", s:"assets/music/02.mp3", L:[]},
+    {n:"Isle of Skye（空岛）", a:"The Cheers Cheers", t:"直道", s:"assets/music/03.mp3", L:[
+      [23.8,"Over the hill越过山丘"],
+      [24.9,"In the dell穿过溪谷"],
+      [25.8,"hear the bell听闻钟声"],
+      [27.6,"Make it real为将一切变为真实"],
+      [28.4,"I’m still on my way我义无反顾"],
+      [33.4,"I wanna hold我想要拥有"],
+      [34.5,"wanna touch触碰"],
+      [35.8,"wanna know了解"],
+      [36.8,"wanna trust信任"],
+      [38.4,"all of the your heart你的所有"],
+      [42.7,"Somewhere over the sky在天的那一边"],
+      [47.8,"It’s far from you虽是远的不可及的地方"],
+      [50.2,"but it’s true确是真实存在的"],
+      [52.0,"The sound of singing from the darkness 那里的歌声会划破黑暗"],
+      [57.3,"Trough the clouds穿过云层"],
+      [59.4,"to release you去拯救你"],
+      [62.0,"While we were counting the stars当你细数繁星时"],
+      [66.5,"I knew we would make it alright一切都将过去"],
+      [91.8,"Over the hill越过山丘"],
+      [92.8,"In the dell穿过溪谷"],
+      [93.7,"hear the bell听闻钟声"],
+      [94.6,"Make it real为将一切变为真实"],
+      [95.5,"I’m still on my way我义无反顾"],
+      [100.3,"I wanna hold我想要拥有"],
+      [101.4,"wanna touch触碰"],
+      [102.6,"wanna know了解"],
+      [103.5,"wanna trust信任"],
+      [104.5,"all of the your heart你的所有"],
+      [109.9,"Somewhere over the sky在天的那一边"],
+      [114.6,"It’s far from you虽是远的不可及的地方"],
+      [117.5,"but it’s true确是真实存在的"],
+      [119.7,"The sound of singing from the darkness 那里的歌声会划破黑暗"],
+      [124.6,"Trough the clouds穿过云层"],
+      [126.7,"to release you去拯救你"],
+      [129.0,"While we were counting the stars当你细数繁星时"],
+      [133.7,"I knew we would make it alright一切都将过去"],
+      [165.6,"I could see the island of the sky我看到了天空之岛"],
+      [174.5,"I could see the island of the sky我看到了天空之岛"],
+      [184.8,"While we were counting the stars当你细数繁星时"],
+      [189.6,"I knew we would make it alright一切都将过去"],
+      [194.2,"While we were counting the stars当你细数繁星时"],
+      [198.7,"I knew we would make it alright一切都将过去"]
+    ]},
+    {n:"Wine N Dine", a:"Jupiluxe", t:"靠边", s:"assets/music/04.mp3", L:[
+      [31.51,"Marow on that shit boy"],
+      [33.55,"He wanna make mistakes and drop the ball"],
+      [35.48,"That's on him it's great for me"],
+      [37.18,"Really wanna see you back it up on me"],
+      [39.24,"Yeah yeah"],
+      [40.87,"Back that ah"],
+      [41.91,"Back that thing up yeah"],
+      [43.92,"Baby won't you back that thing up on me"],
+      [46.62,"Huh wait"],
+      [48.18,"Really wanna see you back it up on me"],
+      [50.77,"Baby back that ass up on me"],
+      [52.82,"You know what it is girl call me"],
+      [54.92,"Take my number down girl quickly"],
+      [56.95,"You can give that back now"],
+      [58.06,"Huh wait"],
+      [59.61,"Do this the hard way"],
+      [60.62,"I don't really wanna go and do this the hard way"],
+      [62.73,"Nah wait"],
+      [64.13,"I guess I'd do it for you if you really want me to"],
+      [68.0,"Hang up on me"],
+      [69.58,"Really wanna see you on me"],
+      [71.93,"That ass up on me"],
+      [73.65,"You know what it is girl"],
+      [74.74,"Don't wait up for it don't wait up for it nah nah"],
+      [82.79,"I'm talking wine and dine do it right make you feel super nice"],
+      [87.7,"Being honest you're my type"],
+      [91.88,"This cool cat needs some Doja love"],
+      [93.61,"It's been a long day baby do you need a hug?"],
+      [95.9,"Body built right"],
+      [97.49,"You know I'm just playing right?"],
+      [99.58,"Unless"],
+      [100.28,"Don't be fooled by this little ass package"],
+      [102.33,"I could tear it up like a gosh darn crackhead"],
+      [104.4,"Make her throw it back get a gosh darn backache"],
+      [108.63,"This cool cat needs some Doja love"],
+      [110.34,"It's been a long day lemme give your feet a rub"],
+      [112.6,"Body built right girl you a fucking drug"],
+      [116.2,"I'm talking wine and dine do it right make you feel super nice"],
+      [121.11,"Being honest you're my type"],
+      [125.36,"Don't be fooled by this little ass package"],
+      [127.37,"I could tear it up like a gosh darn crackhead"],
+      [130.07,"Uh yeah"],
+      [133.71,"He wanna make mistakes and drop the ball"],
+      [135.68,"That's on him it's great for me"],
+      [137.37,"Really wanna see you back it up on me"],
+      [139.44,"Yeah yeah"],
+      [141.06,"Back that ah"],
+      [142.06,"Back that thing up yeah"],
+      [144.11,"Baby won't you back that thing up on me"],
+      [146.78,"Huh wait"],
+      [148.38,"Really wanna see you back it up on me"],
+      [150.93,"Baby back that ass up on me"],
+      [152.99,"You know what it is girl call me"],
+      [159.81,"Do this the hard way"],
+      [160.88,"I don't really wanna go and do this the hard way"],
+      [162.94,"Nah wait"],
+      [164.3,"I guess I'd do it for you if you really want me to"]
+    ]},
+    {n:"写给我第一个喜欢的女孩的歌", a:"ilem / 洛天依", t:"熄火", s:"assets/music/05.mp3", L:[
+      [19.12,"你温柔的长发"],
+      [21.88,"在风中划过嘴角"],
+      [24.43,"我幼稚的笑话"],
+      [27.1,"为何只有你没笑"],
+      [29.72,"你靠着窗发呆"],
+      [32.4,"我看你发呆而发呆"],
+      [35.5,"女孩 你太可爱"],
+      [38.16,"我不知怎么办"],
+      [40.08,"感谢你 那样沁人心脾的美丽"],
+      [45.43,"感谢你 让我回忆也变得甜蜜"],
+      [50.94,"原谅我 有点笨拙的少女心"],
+      [56.24,"感谢你 出现在那里"],
+      [83.09,"你温柔的长发"],
+      [85.85,"在风中划过嘴角"],
+      [88.44,"我幼稚的笑话"],
+      [91.11,"为何只有你没笑"],
+      [93.78,"你靠着窗发呆"],
+      [96.43,"我看你发呆而发呆"],
+      [99.5,"女孩 你太可爱"],
+      [102.16,"我不知怎么办"],
+      [104.49,"你问我的答案"],
+      [107.16,"是简单还是很难"],
+      [109.84,"我看着你的脸"],
+      [112.44,"就忘记该怎么算"],
+      [115.16,"老师说着未来"],
+      [117.82,"我想着未来和未来"],
+      [120.85,"女孩 你太可爱"],
+      [123.79,"我不想离开"],
+      [125.44,"感谢你 那样沁人心脾的美丽"],
+      [130.82,"感谢你 让我回忆也变得甜蜜"],
+      [136.16,"原谅我 有点笨拙的少女心"],
+      [141.37,"感谢你 出现在那里"],
+      [147.0,"有一个早已被你猜到的谜语"],
+      [152.18,"请允许我把你写进我的歌"],
+      [157.42,"纸飞机载着岁月飞散在风里"],
+      [162.73,"不知你还能否想起"],
+      [168.21,"原谅我 有点笨拙的少女心"]
+    ]}
+  ];
+  var audio = new Audio();
+  audio.preload = 'none';
+  document.body.appendChild(audio);
+  var trkSec = document.getElementById('s4');
+  var lyrBox = document.getElementById('lyrics');
+  var trkRows = Array.prototype.slice.call(document.querySelectorAll('.trklist .trk'));
+  var lyrLines = [], lyrWrap = null, lyrCur = -1, playing = -1;
+  function setLyrics(list){
+    lyrBox.innerHTML = '';
+    lyrWrap = document.createElement('div');
+    lyrWrap.className = 'lyr-in';
+    lyrLines = list.map(function(o){
+      var d = document.createElement('div');
+      d.className = 'ln';
+      d.textContent = o[1];
+      lyrWrap.appendChild(d);
+      return d;
+    });
+    lyrBox.appendChild(lyrWrap);
+    lyrCur = -1;
+  }
+  function stopPlay(){
+    audio.pause();
+    playing = -1;
+    trkRows.forEach(function(r){ r.classList.remove('playing'); });
+    trkSec.classList.remove('lyr');
+  }
+  trkRows.forEach(function(row){
+    row.addEventListener('click', function(){
+      var i = +row.dataset.i;
+      if (i === playing && !audio.paused){ stopPlay(); return; }
+      if (i !== playing){
+        playing = i;
+        trkRows.forEach(function(r, j){ r.classList.toggle('playing', j === i); });
+        audio.src = TRACKS[i].s;
+        if (TRACKS[i].L.length){
+          setLyrics(TRACKS[i].L);
+          trkSec.classList.add('lyr');
+        } else {
+          lyrBox.innerHTML = '';
+          trkSec.classList.remove('lyr');
+        }
+      }
+      audio.play();
+    });
+  });
+  audio.addEventListener('timeupdate', function(){
+    if (playing < 0 || !TRACKS[playing].L.length) return;
+    var L = TRACKS[playing].L;
+    var t = audio.currentTime, k = 0;
+    for (var i = 0; i < L.length; i++){
+      if (t >= L[i][0]) k = i;
+    }
+    if (k !== lyrCur){
+      lyrCur = k;
+      lyrLines.forEach(function(el, j){ el.classList.toggle('on', j === k); });
+      var el = lyrLines[k];
+      if (el && lyrWrap){
+        var shift = el.offsetTop - lyrBox.clientHeight * 0.42;
+        lyrWrap.style.transform = 'translateY(' + (-Math.max(shift, 0)).toFixed(1) + 'px)';
+      }
+    }
+  });
+  audio.addEventListener('ended', stopPlay);
+
+  /* 随滚动绘制：批量读位置后统一写样式，避免每帧多次重排 */
+  function paint(){
+    var y = window.scrollY || window.pageYOffset;
+    var vh = window.innerHeight;
+
+    var rects = [];
+    for (var i = 0; i < items.length; i++){
+      rects.push(items[i].sec.getBoundingClientRect());
+    }
+
+    if (y < vh * 1.3){
+      heroImg.style.transform = 'translate3d(' + (px * -10).toFixed(1) + 'px,' + (-y * 0.16).toFixed(1) + 'px,0) scale(1.12)';
+      heroIn.style.transform = 'translate3d(0,' + (y * 0.26).toFixed(1) + 'px,0)';
+      heroIn.style.opacity = String(clamp(1 - y / (vh * 0.85), 0, 1));
+    }
+
+    for (var i = 0; i < items.length; i++){
+      var it = items[i];
+      var r = rects[i];
+      if (r.bottom < -120 || r.top > vh + 120) continue;
+      var pin = clamp((vh - r.top) / (vh * 0.55), 0, 1);
+      var pout = clamp(r.bottom / (vh * 0.45), 0, 1);
+
+      var e = ease(Math.min(pin, pout));
+      it.box.style.opacity = String(0.04 + 0.96 * e);
+      it.box.style.transform = pin < 1
+        ? 'translate3d(0,' + ((1 - e) * 44).toFixed(1) + 'px,0)'
+        : 'translate3d(0,' + (-(1 - pout) * 48).toFixed(1) + 'px,0)';
+      it.box.classList.toggle('in', pin > 0.12);
+      if (it.img){
+        var c = (r.top + r.height / 2 - vh / 2) / vh;
+        it.img.style.transform = 'scale(1.14) translate3d(0,' + (c * -8).toFixed(2) + '%,0)';
+      }
+    }
+
+    var curSec = secs[0];
+    for (var i = 0; i < secs.length; i++){
+      if (secs[i].offsetTop - vh * 0.45 <= y) curSec = secs[i];
+    }
+    for (var j = 0; j < links.length; j++){
+      links[j].classList.toggle('active', curSec && links[j].getAttribute('href') === '#' + curSec.dataset.sec);
+    }
+  }
+
+  /* 平滑滚动：滚轮输入记为目标位置，页面用指数逼近跟上去；连续滚动不重置曲线，无顿挫 */
+  var target = window.scrollY, scrollCur = window.scrollY, running = false, lastKick = 0;
+  var prevFrame = performance.now();
+  var wheelMode = fine;
+  var limit = function(){ return root.scrollHeight - window.innerHeight; };
+
+  function loop(){
+    var now = performance.now();
+    var dt = Math.min(now - prevFrame, 64);
+    prevFrame = now;
+    scrollCur += (target - scrollCur) * (1 - Math.exp(-dt / 150));
+    if (Math.abs(target - scrollCur) < 0.5){
+      scrollCur = target;
+      window.scrollTo(0, scrollCur);
+      paint();
+      if (now - lastKick > 160){ running = false; return; }
+      window.requestAnimationFrame(loop);
+      return;
+    }
+    window.scrollTo(0, scrollCur);
+    paint();
+    window.requestAnimationFrame(loop);
+  }
+  function kick(){
+    lastKick = performance.now();
+    if (!running){ running = true; window.requestAnimationFrame(loop); }
+  }
+
+  if (wheelMode){
+    root.style.scrollBehavior = 'auto';
+    window.addEventListener('wheel', function(e){
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      var d = e.deltaY; if (e.deltaMode === 1) d *= 33; else if (e.deltaMode === 2) d *= window.innerHeight;
+      target = clamp(target + d, 0, limit());
+      kick();
+    }, {passive:false});
+  }
+
+  /* 拖动滚动条、键盘、触屏等其它滚动方式：直接同步 */
+  window.addEventListener('scroll', function(){
+    if (!running || Math.abs(window.scrollY - scrollCur) > 2){
+      scrollCur = target = window.scrollY;
+      if (!running) paint();
+    }
+  }, {passive:true});
+
+  /* 点右上角编号：同样慢进慢出地滚过去 */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function(a){
+    a.addEventListener('click', function(e){
+      var el = document.querySelector(a.getAttribute('href'));
+      if (!el) return;
+      e.preventDefault();
+      if (wheelMode){
+        target = clamp(el.offsetTop, 0, limit());
+        kick();
+      } else {
+        el.scrollIntoView();
+      }
+    });
+  });
+
+  paint();
+  window.addEventListener('resize', paint);
+  window.addEventListener('load', paint);
+})();
+</script>
+</body>
+</html>

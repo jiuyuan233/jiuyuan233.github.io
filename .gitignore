@@ -1,0 +1,13 @@
+# 系统与编辑器
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+
+# 备份与临时文件
+*~
+*.bak
+*.tmp
+_nyan_work/
+_nyan_frames*/
