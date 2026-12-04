@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Lucas</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  @font-face {
+    font-display: swap;
+    font-family: 'Anton';
+    font-style: normal;
+    font-weight: 400;
+    src: url(assets/fonts/anton-f043da41c28a.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+FEFF, U+FFFD;
+  }
+  :root{
+    --paper:#f3efe6;
+    --ink:#141412;
+    --accent:#ff4d1f;
+    --disp:"Anton","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:#002752;color:var(--paper);
+    font-family:var(--sans);-webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;overflow:hidden;padding:0 6vw;
+  }
+  .stars i{position:absolute;display:block;background:#fff;opacity:0;animation:tw 2.6s ease-in-out infinite}
+  .stars i.c::before,.stars i.c::after{content:"";position:absolute;background:#fff}
+  .stars i.c::before{left:0;top:44%;width:100%;height:12%}
+  .stars i.c::after{top:0;left:44%;height:100%;width:12%}
+  .stars i.d{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+  @keyframes tw{0%,100%{opacity:.1}50%{opacity:.9}}
+  .nyan{
+    position:absolute;left:0;top:16%;width:min(300px,42vw);pointer-events:none;
+    animation:fly 9s linear infinite;
+  }
+  .nyan img{display:block;width:100%;height:auto}
+  @keyframes fly{
+    0%{transform:translateX(-320px)}
+    45%{transform:translateX(105vw)}
+    100%{transform:translateX(105vw)}
+  }
+  h1{
+    font-family:var(--disp);font-weight:400;line-height:.85;
+    font-size:clamp(140px,34vw,340px);letter-spacing:.02em;color:var(--paper);
+    text-shadow:0 4px 40px rgba(0,0,0,.4);position:relative;z-index:2;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  p{
+    position:relative;z-index:2;margin-top:18px;font-size:17px;line-height:1.8;
+    color:rgba(243,239,230,.85);
+  }
+  .back{
+    position:relative;z-index:2;display:inline-block;margin-top:34px;
+    font-family:var(--disp);font-size:20px;letter-spacing:.12em;
+    color:var(--ink);background:var(--paper);padding:14px 34px 12px;
+    text-decoration:none;transition:background .15s,color .15s,transform .15s;
+  }
+  .back:hover{background:var(--accent);color:#fff;transform:rotate(-1.5deg)}
+  .colophon{
+    position:absolute;bottom:22px;left:0;right:0;z-index:2;
+    font-family:var(--disp);font-size:12px;letter-spacing:.14em;opacity:.55;color:var(--paper);
+  }
+  @media (max-width:640px){
+    .nyan{width:52vw}
+    h1{font-size:38vw}
+    p{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="nyan" aria-hidden="true"><img src="assets/nyan.webp" alt=""></div>
+<h1>4<em>0</em>4</h1>
+<p>这一页跟着彩虹猫走丢了。<br>河还在往前流，回首页继续。</p>
+<a class="back" href="/">返回首页</a>
+<div class="colophon">LUCAS · WHERE POSSIBLE BEGINS</div>
+<script>
+(function(){
+  var box = document.getElementById('stars');
+  for (var i = 0; i < 18; i++){
+    var s = document.createElement('i');
+    s.className = Math.random() < 0.45 ? 'c' : 'd';
+    var sz = 6 + Math.random() * 14;
+    s.style.width = sz.toFixed(0) + 'px';
+    s.style.height = sz.toFixed(0) + 'px';
+    s.style.left = (Math.random() * 96).toFixed(1) + 'vw';
+    s.style.top = (Math.random() * 92).toFixed(1) + 'vh';
+    s.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+    box.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
